@@ -1,0 +1,20 @@
+name: checks
+on: [push, pull_request]
+jobs:
+  commit-message:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check commit subject
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          REPO: ${{ github.repository }}
+        run: |
+          subject="$(gh api "repos/$REPO/commits/$SHA" --jq '.commit.message' | head -n1)"
+          echo "subject: $subject"
+          echo "$subject" | grep -Eq '^(feat|fix|docs|chore|refactor|test|ci|build|perf|style|revert)(\(.+\))?!?: .+'
+  markdown:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npx --yes prettier@3 --check "**/*.md"
