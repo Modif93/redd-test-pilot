@@ -10,14 +10,14 @@
 | 원격 플랫폼과 기본 브랜치               | GitHub, `main`                                                                                      | `gh api repos/Modif93/redd-test-pilot --jq .default_branch`   |
 | P1 기본 브랜치 push에 반응하는 워크플로 | 있음(제외 없음): `deploy.yml`(`on.push.branches: [main]`), `checks.yml`(`on: [push, pull_request]`) | `.github/workflows/` 두 파일                                  |
 | P2 커밋 메시지·문서 검사                | 있음: `commit-message`(Conventional Commits 제목), `markdown`(Prettier `--check`)                   | `checks.yml`                                                  |
-| P3 기본 브랜치 직접 push                | 불가(PR 필수, 관리자도 적용)                                                                        | `branches/main/protection`                                    |
-| P4 필수 검사와 병합 방식                | 필수 검사 `commit-message`·`markdown`, 선형 기록 요구 없음, 병합 커밋 허용, 룰셋 없음               | 같은 조회, `rules/branches/main`, 저장소 `allow_merge_commit` |
+| P3 기본 브랜치 직접 push                | 가능(보호 규칙 없음)                                                                                | `branches/main`의 `protected` false                           |
+| P4 필수 검사와 병합 방식                | 필수 검사 없음, 병합 커밋 허용, 룰셋 없음                                                           | 같은 조회, `rules/branches/main`, 저장소 `allow_merge_commit` |
 
 ## 따를 규칙
 
 | 항목                         | 값                                                               |
 | ---------------------------- | ---------------------------------------------------------------- |
-| 기록 경로                    | 기록 PR                                                          |
+| 기록 경로                    | 직접 push와 `[skip ci]`                                          |
 | 기록 커밋 제목 접두어        | `docs(redd): `                                                   |
 | task 커밋 제목 접두어        | `docs(redd): `                                                   |
 | 커밋 전 문서 검사 명령       | `npx --yes prettier@3 --check "**/*.md"`                         |
@@ -28,9 +28,10 @@
 
 ## 판정 이력
 
-| 판정 시각 (KST)     | 계기              | 바뀐 항목 |
-| ------------------- | ----------------- | --------- |
-| 2026-12-16 10:32:19 | 방법론 적용(갱신) | 모든 항목 |
+| 판정 시각 (KST)     | 계기                                           | 바뀐 항목         |
+| ------------------- | ---------------------------------------------- | ----------------- |
+| 2026-12-16 10:32:19 | 방법론 적용(갱신)                              | 모든 항목         |
+| 2026-12-16 10:36:10 | 작업지시자 계획(시험 R1)에 따라 보호 규칙을 끔 | P3, P4, 기록 경로 |
 
 ## 감사로그
 
