@@ -113,7 +113,7 @@ Git 작업은 승인 뒤에 남기는 기록이며 어떤 승인도 대신하지
 
 - 저장소 초기화: 방법론을 적용할 때 Git 저장소가 아니면 초기화한다. 이미 저장소면 커밋하지 않은 기존 작업을 기준선 커밋 하나로 남긴다.
 - 이슈: ITK를 접수하면 이슈를 하나 만들고 ITK `문서 정보`에 번호를 적는다. 그 ITK의 마지막 task를 병합한 뒤 닫는다.
-- 브랜치: task마다 분석서를 쓰기 시작할 때 기본 브랜치에서 `task-NNN` 브랜치를 딴다. 그 전의 접수·요구사항 기록과 착수 기록은 기본 브랜치에 먼저 커밋한다.
+- 브랜치: task마다 분석서를 쓰기 시작할 때 기본 브랜치에서 `task-NNN` 브랜치를 딴다. 그 전의 접수·요구사항 기록과 착수 기록은 기본 브랜치에 먼저 커밋한다. 기본 브랜치에 올리는 방법(직접 push, `[skip ci]`, 기록 PR)과 커밋 제목 접두어는 [저장소 운영 조건](./mydocs/registry/repository-profile.md)을 따른다.
 - 커밋 시점: 같은 작업 폴더에서는 Stage 결과 승인 뒤와 완료 승인 뒤 종결 기록 때 커밋한다. worktree로 분리했으면 승인 게이트마다 승인 이력을 기록한 뒤 커밋한다. worktree는 작업지시자가 지시했거나 독립 task를 동시에 진행할 때 쓴다.
 - 커밋 메시지: 제목은 `task-NNN {단계}: {요약}`, 본문에는 REQ 번호와 승인 이력 ID, 마지막 줄에는 이슈 참조를 적는다.
 - PR: 최종 작업결과서로 완료 승인을 요청할 때 연다. 완료 승인을 기록한 뒤에만 병합 커밋으로 병합하고 task를 종결한다. 플랫폼이 리뷰 승인을 요구하면 작업지시자의 리뷰 승인도 조회로 확인한 뒤 병합한다.
@@ -123,17 +123,17 @@ Git 작업은 승인 뒤에 남기는 기록이며 어떤 승인도 대신하지
 
 ## 작업에 따라 읽을 자료
 
-| 작업                                                  | 먼저 읽을 자료                                                                                                                                                           |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 새 지시 접수·확인 질문·요구사항 분리·순서와 동시 진행 | [요구사항 도출 매뉴얼](./mydocs/manual/requirement_derivation_guide.md)                                                                                                  |
-| 단계 전환·승인 응답 해석·반려와 재승인                | [단계별 승인 운영](./mydocs/manual/approval_workflow.md)                                                                                                                 |
-| 번호 발급·연결 수정·이전 번호 확인                    | [registry](./mydocs/registry/README.md)                                                                                                                                  |
-| 단계별 산출물의 입력·완료 조건·저장 위치              | 해당 단계 폴더의 README와 [산출물 위치](./mydocs/task/02_plan/README.md#산출물-위치)                                                                                     |
-| 요구사항·분석·계획·수행·보정·결과보고 시작            | [문제 기록 참조 방법](./mydocs/manual/troubleshooting_reference_guide.md)과 [문제 기록 색인](./mydocs/troubleshooting/README.md)                                         |
-| 기술검토·외부 PR 검토와 그 지적에 대한 조치           | [reviews 안내](./mydocs/reviews/README.md), [외부 PR 검토 매뉴얼](./mydocs/manual/external_pr_review_guide.md)과 해당 task                                               |
-| 문서 작성 문체·감사로그·목록 갱신                     | [문서 운영 안내](./mydocs/manual/README.md)                                                                                                                              |
-| Git 이슈·브랜치·커밋·PR 작업, 원격 단절 때 인계       | [Git 절차 매뉴얼](./mydocs/manual/git_workflow_guide.md), [PR 본문 양식](./mydocs/_templates/pr_body.md), [오프라인 병합 인계](./mydocs/manual/offline_handoff_guide.md) |
-| 화면·브라우저 검사                                    | [스킬 참조 안내의 화면·브라우저 검사](./mydocs/manual/skill_reference_guide.md#화면브라우저-검사)                                                                        |
+| 작업                                                  | 먼저 읽을 자료                                                                                                                                                                                                                        |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 새 지시 접수·확인 질문·요구사항 분리·순서와 동시 진행 | [요구사항 도출 매뉴얼](./mydocs/manual/requirement_derivation_guide.md)                                                                                                                                                               |
+| 단계 전환·승인 응답 해석·반려와 재승인                | [단계별 승인 운영](./mydocs/manual/approval_workflow.md)                                                                                                                                                                              |
+| 번호 발급·연결 수정·이전 번호 확인                    | [registry](./mydocs/registry/README.md)                                                                                                                                                                                               |
+| 단계별 산출물의 입력·완료 조건·저장 위치              | 해당 단계 폴더의 README와 [산출물 위치](./mydocs/task/02_plan/README.md#산출물-위치)                                                                                                                                                  |
+| 요구사항·분석·계획·수행·보정·결과보고 시작            | [문제 기록 참조 방법](./mydocs/manual/troubleshooting_reference_guide.md)과 [문제 기록 색인](./mydocs/troubleshooting/README.md)                                                                                                      |
+| 기술검토·외부 PR 검토와 그 지적에 대한 조치           | [reviews 안내](./mydocs/reviews/README.md), [외부 PR 검토 매뉴얼](./mydocs/manual/external_pr_review_guide.md)과 해당 task                                                                                                            |
+| 문서 작성 문체·감사로그·목록 갱신                     | [문서 운영 안내](./mydocs/manual/README.md)                                                                                                                                                                                           |
+| Git 이슈·브랜치·커밋·PR 작업, 원격 단절 때 인계       | [Git 절차 매뉴얼](./mydocs/manual/git_workflow_guide.md), [저장소 운영 조건](./mydocs/registry/repository-profile.md), [PR 본문 양식](./mydocs/_templates/pr_body.md), [오프라인 병합 인계](./mydocs/manual/offline_handoff_guide.md) |
+| 화면·브라우저 검사                                    | [스킬 참조 안내의 화면·브라우저 검사](./mydocs/manual/skill_reference_guide.md#화면브라우저-검사)                                                                                                                                     |
 
 ## 감사로그
 
