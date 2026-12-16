@@ -12,6 +12,7 @@ description: task PR이 병합된 뒤 원격·로컬 브랜치와 worktree를 �
 
 - [PR과 병합](../../manual/git_workflow_guide.md#pr과-병합)의 완료 승인 뒤 순서 3(병합)을 마쳤을 때.
 - 원격이 복구된 뒤 [오프라인 병합 인계](../../manual/offline_handoff_guide.md)로 넘긴 task의 병합을 확인할 때.
+- [기록 PR](../../manual/git_workflow_guide.md#기록-경로)(`records-ITK-NNN`, `records-task-NNN`)을 병합한 뒤. `task-NNN`을 기록 브랜치 이름으로 읽고 1~3·5만 한다. 완료 승인 조건은 적용하지 않는다.
 
 ## 사전 조건
 
@@ -59,3 +60,4 @@ description: task PR이 병합된 뒤 원격·로컬 브랜치와 worktree를 �
 | 2026-11-23 15:56:15 | `writing-for-agents` | 호출 성공               | 각 단계를 명령 결과로 끝나게 하고, 완료 조건을 조회 명령의 빈 출력으로 적었다.                                       |
 | 2026-12-04 11:25:52 | `technical-writing`  | 앞서 호출한 지침 재사용 | task-015에서 절차 3의 `git pull --ff-only`를 추적 원격 없이도 동작하는 `git merge --ff-only origin/main`으로 바꿨다. |
 | 2026-12-04 11:54:06 | `technical-writing`  | 앞서 호출한 지침 재사용 | 사전 조건에 리뷰 요구 저장소의 리뷰 확인 한 줄과 매뉴얼 링크를 더했다.                                               |
+| 2026-12-16 10:29:46 | `technical-writing`  | 앞서 호출한 지침 재사용 | task-026(REQ-027) Stage 002에서 기록 PR 병합 뒤 브랜치 정리에 쓰는 경우를 더했다.                                    |
